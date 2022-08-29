@@ -2,7 +2,7 @@
 
 ### MySQL
 
-- 生成文件路径：
+- 升级文件路径：
   - 项目中：`deepflowys/server/controller/db/mysql/migration/rawsql`
   - 部署后，控制器上：`/etc/mysql/`
 - 构建文件规范：
