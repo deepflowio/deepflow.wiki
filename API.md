@@ -26,43 +26,43 @@
 
 * Response:
 
-    {
-    "OPT_STATUS": "SUCCESS",
-    "DESCRIPTION": "",
-    "DATA": [
         {
-            "ID": "XXXX",
-            "NAME": "11111",
-            "DISPLAY_NAME": "XXXX",
-            "CLUSTER_ID": "XXXX",
-            "TYPE": 11,
-            "ENABLED": 1,
-            "STATE": 4,
-            "ERROR_MSG": "",
-            "CONTROLLER_IP": "XXXX",
-            "CONTROLLER_NAME": "XXXX",
-            "VTAP_NAME": "",
-            "VTAP_CTRL_IP": "",
-            "VTAP_CTRL_MAC": "",
-            "ICON_ID": 14,
-            "K8S_ENABLED": 0,
-            "CONFIG": {
-                "controller_ip": "XXXX",
-                "pod_net_ipv4_cidr_max_mask": 16,
-                "pod_net_ipv6_cidr_max_mask": 64,
-                "port_name_regex": "^(cni|flannel|cali|vxlan.calico|tunl|en[ospx])",
-                "region_uuid": "XXXX",
-                "vtap_id": ""
-            },
-            "AZ_COUNT": 1,
-            "REGION_COUNT": 1,
-            "POD_CLUSTERS": null,
-            "CREATED_AT": "2022-09-22 10:46:01",
-            "SYNCED_AT": "",
-            "LCUUID": "XXXX"
-            }
-        ]
-    }
+        "OPT_STATUS": "SUCCESS",
+        "DESCRIPTION": "",
+        "DATA": [
+            {
+                "ID": "XXXX",
+                "NAME": "11111",
+                "DISPLAY_NAME": "XXXX",
+                "CLUSTER_ID": "XXXX",
+                "TYPE": 11,
+                "ENABLED": 1,
+                "STATE": 4,
+                "ERROR_MSG": "",
+                "CONTROLLER_IP": "XXXX",
+                "CONTROLLER_NAME": "XXXX",
+                "VTAP_NAME": "",
+                "VTAP_CTRL_IP": "",
+                "VTAP_CTRL_MAC": "",
+                "ICON_ID": 14,
+                "K8S_ENABLED": 0,
+                "CONFIG": {
+                    "controller_ip": "XXXX",
+                    "pod_net_ipv4_cidr_max_mask": 16,
+                    "pod_net_ipv6_cidr_max_mask": 64,
+                    "port_name_regex": "^(cni|flannel|cali|vxlan.calico|tunl|en[ospx])",
+                    "region_uuid": "XXXX",
+                    "vtap_id": ""
+                },
+                "AZ_COUNT": 1,
+                "REGION_COUNT": 1,
+                "POD_CLUSTERS": null,
+                "CREATED_AT": "2022-09-22 10:46:01",
+                "SYNCED_AT": "",
+                "LCUUID": "XXXX"
+                }
+            ]
+        }
 
 <a name="domain_POST"></a>
 ### POST
@@ -84,57 +84,57 @@
 
     * Request：
 
-        {
-            "TYPE": 11,
-            "NAME": "k8s",
-            "ICON_ID": 14,
-            "CONFIG": {
-                "region_uuid": "XXXX",   // 区域lcuuid
-                "controller_ip": "XXXX",   // 控制器IP
-                "vtap_id": "",
-                "pod_net_ipv4_cidr_max_mask": 16,
-                "pod_net_ipv6_cidr_max_mask": 64,
-                "port_name_regex": "^(cni|flannel|cali|vxlan.calico|tunl|en[ospx])"
+            {
+                "TYPE": 11,
+                "NAME": "k8s",
+                "ICON_ID": 14,
+                "CONFIG": {
+                    "region_uuid": "XXXX",   // 区域lcuuid
+                    "controller_ip": "XXXX",   // 控制器IP
+                    "vtap_id": "",
+                    "pod_net_ipv4_cidr_max_mask": 16,
+                    "pod_net_ipv6_cidr_max_mask": 64,
+                    "port_name_regex": "^(cni|flannel|cali|vxlan.calico|tunl|en[ospx])"
+                }
             }
-        }
 
     * Response:
 
-        {
-            "OPT_STATUS": "SUCCESS",
-            "DESCRIPTION": "",
-            "DATA": {
-                "ID": "XXXX",
-                "NAME": "k8s",
-                "DISPLAY_NAME": "XXXX",
-                "CLUSTER_ID": "XXXX",
-                "TYPE": 11,
-                "ENABLED": 1,
-                "STATE": 1,
-                "ERROR_MSG": "",
-                "CONTROLLER_IP": "XXXX",
-                "CONTROLLER_NAME": "XXXX",
-                "VTAP_NAME": "",
-                "VTAP_CTRL_IP": "",
-                "VTAP_CTRL_MAC": "",
-                "ICON_ID": 14,
-                "K8S_ENABLED": 0,
-                "CONFIG": {
-                    "controller_ip": "XXXX",
-                    "pod_net_ipv4_cidr_max_mask": 16,
-                    "pod_net_ipv6_cidr_max_mask": 64,
-                    "port_name_regex": "^(cni|flannel|cali|vxlan.calico|tunl|en[ospx])",
-                    "region_uuid": "XXXX",
-                    "vtap_id": ""
-                },
-                "AZ_COUNT": 1,
-                "REGION_COUNT": 1,
-                "POD_CLUSTERS": null,
-                "CREATED_AT": "2022-09-22 15:42:09",
-                "SYNCED_AT": "",
-                "LCUUID": "bd91953d-0dba-524e-ab99-ac74ef225e28"
+            {
+                "OPT_STATUS": "SUCCESS",
+                "DESCRIPTION": "",
+                "DATA": {
+                    "ID": "XXXX",
+                    "NAME": "k8s",
+                    "DISPLAY_NAME": "XXXX",
+                    "CLUSTER_ID": "XXXX",
+                    "TYPE": 11,
+                    "ENABLED": 1,
+                    "STATE": 1,
+                    "ERROR_MSG": "",
+                    "CONTROLLER_IP": "XXXX",
+                    "CONTROLLER_NAME": "XXXX",
+                    "VTAP_NAME": "",
+                    "VTAP_CTRL_IP": "",
+                    "VTAP_CTRL_MAC": "",
+                    "ICON_ID": 14,
+                    "K8S_ENABLED": 0,
+                    "CONFIG": {
+                        "controller_ip": "XXXX",
+                        "pod_net_ipv4_cidr_max_mask": 16,
+                        "pod_net_ipv6_cidr_max_mask": 64,
+                        "port_name_regex": "^(cni|flannel|cali|vxlan.calico|tunl|en[ospx])",
+                        "region_uuid": "XXXX",
+                        "vtap_id": ""
+                    },
+                    "AZ_COUNT": 1,
+                    "REGION_COUNT": 1,
+                    "POD_CLUSTERS": null,
+                    "CREATED_AT": "2022-09-22 15:42:09",
+                    "SYNCED_AT": "",
+                    "LCUUID": "bd91953d-0dba-524e-ab99-ac74ef225e28"
+                }
             }
-        }
 
 <a name="domain_PATCH"></a>
 ### PATCH
@@ -153,57 +153,58 @@
     |CONFIG         | dict     |见示例 |
 
 * Kubernetes:
+
     * Request：
 
-        {
-            "NAME": "k8ss",
-            "CONFIG": {
-                "region_uuid": "YYYY",
-                "controller_ip": "YYYY",
-                "vtap_id": "",
-                "pod_net_ipv4_cidr_max_mask": 8,
-                "pod_net_ipv6_cidr_max_mask": 16,
-                "port_name_regex": "^(cni|flannel|cali|vxlan.calico||en[ospx])"
+            {
+                "NAME": "k8ss",
+                "CONFIG": {
+                    "region_uuid": "YYYY",
+                    "controller_ip": "YYYY",
+                    "vtap_id": "",
+                    "pod_net_ipv4_cidr_max_mask": 8,
+                    "pod_net_ipv6_cidr_max_mask": 16,
+                    "port_name_regex": "^(cni|flannel|cali|vxlan.calico||en[ospx])"
+                }
             }
-        }
 
     * Response:
 
-        {
-            "OPT_STATUS": "SUCCESS",
-            "DESCRIPTION": "",
-            "DATA": {
-                "ID": "XXXX",
-                "NAME": "k8ss",
-                "DISPLAY_NAME": "XXXX",
-                "CLUSTER_ID": "XXXX",
-                "TYPE": 11,
-                "ENABLED": 1,
-                "STATE": 4,
-                "ERROR_MSG": "",
-                "CONTROLLER_IP": "YYYY",
-                "CONTROLLER_NAME": "YYYY",
-                "VTAP_NAME": "",
-                "VTAP_CTRL_IP": "",
-                "VTAP_CTRL_MAC": "",
-                "ICON_ID": 14,
-                "K8S_ENABLED": 0,
-                "CONFIG": {
-                    "controller_ip": "YYYY",
-                    "pod_net_ipv4_cidr_max_mask": 8,
-                    "pod_net_ipv6_cidr_max_mask": 16,
-                    "port_name_regex": "^(cni|flannel|cali|vxlan.calico||en[ospx])",
-                    "region_uuid": "YYYY",
-                    "vtap_id": ""
-                },
-                "AZ_COUNT": 1,
-                "REGION_COUNT": 1,
-                "POD_CLUSTERS": null,
-                "CREATED_AT": "2022-09-22 15:42:09",
-                "SYNCED_AT": "",
-                "LCUUID": "bd91953d-0dba-524e-ab99-ac74ef225e28"
+            {
+                "OPT_STATUS": "SUCCESS",
+                "DESCRIPTION": "",
+                "DATA": {
+                    "ID": "XXXX",
+                    "NAME": "k8ss",
+                    "DISPLAY_NAME": "XXXX",
+                    "CLUSTER_ID": "XXXX",
+                    "TYPE": 11,
+                    "ENABLED": 1,
+                    "STATE": 4,
+                    "ERROR_MSG": "",
+                    "CONTROLLER_IP": "YYYY",
+                    "CONTROLLER_NAME": "YYYY",
+                    "VTAP_NAME": "",
+                    "VTAP_CTRL_IP": "",
+                    "VTAP_CTRL_MAC": "",
+                    "ICON_ID": 14,
+                    "K8S_ENABLED": 0,
+                    "CONFIG": {
+                        "controller_ip": "YYYY",
+                        "pod_net_ipv4_cidr_max_mask": 8,
+                        "pod_net_ipv6_cidr_max_mask": 16,
+                        "port_name_regex": "^(cni|flannel|cali|vxlan.calico||en[ospx])",
+                        "region_uuid": "YYYY",
+                        "vtap_id": ""
+                    },
+                    "AZ_COUNT": 1,
+                    "REGION_COUNT": 1,
+                    "POD_CLUSTERS": null,
+                    "CREATED_AT": "2022-09-22 15:42:09",
+                    "SYNCED_AT": "",
+                    "LCUUID": "bd91953d-0dba-524e-ab99-ac74ef225e28"
+                }
             }
-        }
 
 <a name="domain_DELETE"></a>
 ### DELETE
@@ -214,10 +215,10 @@
 
 * Response:
 
-    {
-        "OPT_STATUS": "SUCCESS",
-        "DESCRIPTION": "",
-        "DATA": {
-            "LCUUID": "bd91953d-0dba-524e-ab99-ac74ef225e28"
+        {
+            "OPT_STATUS": "SUCCESS",
+            "DESCRIPTION": "",
+            "DATA": {
+                "LCUUID": "bd91953d-0dba-524e-ab99-ac74ef225e28"
+            }
         }
-    }
