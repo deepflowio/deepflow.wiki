@@ -6,6 +6,7 @@
 |                           | 创建单个云平台     |[GET](#domain_POST) |
 |                           | 修改单个云平台     |[PATCH](#domain_PATCH) |
 |                           | 删除单个云平台     |[DELETE](#domain_DELETE) |
+
 <a name="domain"></a>
 ## 云平台
 
@@ -14,42 +15,54 @@
 
 * URL:
 
-    /v1/domains/
+    /v2/domains/
 
-* filter
+* Query string
 
     |          字段   |    类型  |     支持多个       |
     |:---------------:| :-------: | :---------: |
     |lcuuid         | string     |否 |
+    |name         | string     |否 |
 
 * Response:
 
+    {
+    "OPT_STATUS": "SUCCESS",
+    "DESCRIPTION": "",
+    "DATA": [
         {
-            'OPT_STATUS': 'SUCCESS',
-            'WAIT_CALLBACK': False,
-            'TASK': None,
-            'DESCRIPTION': '',
-            'TYPE': 'dict',
-            'DATA': [{
-                "ID": 159,
-                "NAME": "aliyun#2",
-                "ICON_ID": 125,
-                "DISPLAY_NAME": "aliyun#2",
-                "IP": null,
-                "ROLE": null,
-                "TYPE": 9,
-                "LCUUID": "cc78ce1d-96ce-4eb7-959d-24a1a75794dd",
-                "PUBLIC_IP": null,
-                "CREATED_AT": "2020-09-11 14:27:14",
-                "CONFIG": "{\"region_uuid\":\"\",\"secret_id\":\"1\",\"secret_key\":\"1\",\"exclude_regions\":\"\"}",
-                "ERROR_MSG": null,
-                "ENABLED": 0,
-                "DELETED": 0,
-                "STATE": 1,
-                "AZ_COUNT": 0,
-                "REGION_COUNT": 0
-            }]
-        }
+            "ID": "XXXX",
+            "NAME": "11111",
+            "DISPLAY_NAME": "XXXX",
+            "CLUSTER_ID": "XXXX",
+            "TYPE": 11,
+            "ENABLED": 1,
+            "STATE": 4,
+            "ERROR_MSG": "",
+            "CONTROLLER_IP": "XXXX",
+            "CONTROLLER_NAME": "XXXX",
+            "VTAP_NAME": "",
+            "VTAP_CTRL_IP": "",
+            "VTAP_CTRL_MAC": "",
+            "ICON_ID": 14,
+            "K8S_ENABLED": 0,
+            "CONFIG": {
+                "controller_ip": "XXXX",
+                "pod_net_ipv4_cidr_max_mask": 16,
+                "pod_net_ipv6_cidr_max_mask": 64,
+                "port_name_regex": "^(cni|flannel|cali|vxlan.calico|tunl|en[ospx])",
+                "region_uuid": "XXXX",
+                "vtap_id": ""
+            },
+            "AZ_COUNT": 1,
+            "REGION_COUNT": 1,
+            "POD_CLUSTERS": null,
+            "CREATED_AT": "2022-09-22 10:46:01",
+            "SYNCED_AT": "",
+            "LCUUID": "XXXX"
+            }
+        ]
+    }
 
 <a name="domain_POST"></a>
 ### POST
@@ -58,41 +71,68 @@
 
     /v1/domains/
 
-* Request：
+* Body：
+
+    |     字段   |    类型  |     说明      |
+    |:---------------:| :-------: | :---------: |
+    |TYPE         | int     |类型，11：Kubernetes |
+    |NAME         | string     |名称 |
+    |ICON_ID         | string     |图例，14：Kubernetes |
+    |CONFIG         | dict     |见示例 |
+
+* Kubernetes:
+
+    * Request：
 
         {
-            "NAME": "aliyun#2",
-            "CONFIG": {"region_uuid": "", "secret_id": "1", "secret_key": "1", "exclude_regions": ""},
-            "ICON_ID": 3,
-            "TYPE": 2
+            "TYPE": 11,
+            "NAME": "k8s",
+            "ICON_ID": 14,
+            "CONFIG": {
+                "region_uuid": "XXXX",   // 区域lcuuid
+                "controller_ip": "XXXX",   // 控制器IP
+                "vtap_id": "",
+                "pod_net_ipv4_cidr_max_mask": 16,
+                "pod_net_ipv6_cidr_max_mask": 64,
+                "port_name_regex": "^(cni|flannel|cali|vxlan.calico|tunl|en[ospx])"
+            }
         }
 
-* Response:
+    * Response:
 
         {
-            'OPT_STATUS': 'SUCCESS',
-            'WAIT_CALLBACK': False,
-            'TASK': None,
-            'DESCRIPTION': '',
-            'TYPE': 'dict',
-            'DATA': {
-                "ID": 159,
-                "NAME": "aliyun#2",
-                "ICON_ID": 125,
-                "DISPLAY_NAME": "aliyun#2",
-                "IP": null,
-                "ROLE": null,
-                "TYPE": 9,
-                "LCUUID": "cc78ce1d-96ce-4eb7-959d-24a1a75794dd",
-                "PUBLIC_IP": null,
-                "CREATED_AT": "2020-09-11 14:27:14",
-                "CONFIG": "{\"region_uuid\":\"\",\"secret_id\":\"1\",\"secret_key\":\"1\",\"exclude_regions\":\"\"}",
-                "ERROR_MSG": null,
-                "ENABLED": 0,
-                "DELETED": 0,
+            "OPT_STATUS": "SUCCESS",
+            "DESCRIPTION": "",
+            "DATA": {
+                "ID": "XXXX",
+                "NAME": "k8s",
+                "DISPLAY_NAME": "XXXX",
+                "CLUSTER_ID": "XXXX",
+                "TYPE": 11,
+                "ENABLED": 1,
                 "STATE": 1,
-                "AZ_COUNT": 0,
-                "REGION_COUNT": 0
+                "ERROR_MSG": "",
+                "CONTROLLER_IP": "XXXX",
+                "CONTROLLER_NAME": "XXXX",
+                "VTAP_NAME": "",
+                "VTAP_CTRL_IP": "",
+                "VTAP_CTRL_MAC": "",
+                "ICON_ID": 14,
+                "K8S_ENABLED": 0,
+                "CONFIG": {
+                    "controller_ip": "XXXX",
+                    "pod_net_ipv4_cidr_max_mask": 16,
+                    "pod_net_ipv6_cidr_max_mask": 64,
+                    "port_name_regex": "^(cni|flannel|cali|vxlan.calico|tunl|en[ospx])",
+                    "region_uuid": "XXXX",
+                    "vtap_id": ""
+                },
+                "AZ_COUNT": 1,
+                "REGION_COUNT": 1,
+                "POD_CLUSTERS": null,
+                "CREATED_AT": "2022-09-22 15:42:09",
+                "SYNCED_AT": "",
+                "LCUUID": "bd91953d-0dba-524e-ab99-ac74ef225e28"
             }
         }
 
@@ -103,50 +143,65 @@
 
     /v1/domains/<font color=#FF0000>{lcuuid}</font>/
 
-* Request：
+* Body：
+
+    |     字段   |    类型  |     说明      |
+    |:---------------:| :-------: | :---------: |
+    |ENABLED         | int     |类型，0：禁止，1：启动 |
+    |NAME         | string     |名称 |
+    |ICON_ID         | string     |图例，14：Kubernetes |
+    |CONFIG         | dict     |见示例 |
+
+* Kubernetes:
+    * Request：
 
         {
-            "STATE": 1,
+            "NAME": "k8ss",
             "CONFIG": {
-                "region_uuid": "",
-                "secret_id": "1",
-                "secret_key": "1",
-                "exclude_regions": ""
-            },
-            "ICON_ID": 3
+                "region_uuid": "YYYY",
+                "controller_ip": "YYYY",
+                "vtap_id": "",
+                "pod_net_ipv4_cidr_max_mask": 8,
+                "pod_net_ipv6_cidr_max_mask": 16,
+                "port_name_regex": "^(cni|flannel|cali|vxlan.calico||en[ospx])"
+            }
         }
 
-* Response:
+    * Response:
 
         {
-            'OPT_STATUS': 'SUCCESS',
-            'WAIT_CALLBACK': False,
-            'TASK': None,
-            'DESCRIPTION': '',
-            'TYPE': 'dict',
-            'DATA': {
-                "ID": 159,
-                "NAME": "aliyun#2",
-                "ICON_ID": 125,
-                "DISPLAY_NAME": "aliyun#2",
-                "IP": null,
-                "ROLE": null,
-                "TYPE": 9,
-                "LCUUID": "cc78ce1d-96ce-4eb7-959d-24a1a75794dd",
-                "PUBLIC_IP": null,
-                "CREATED_AT": "2020-09-11 14:27:14",
+            "OPT_STATUS": "SUCCESS",
+            "DESCRIPTION": "",
+            "DATA": {
+                "ID": "XXXX",
+                "NAME": "k8ss",
+                "DISPLAY_NAME": "XXXX",
+                "CLUSTER_ID": "XXXX",
+                "TYPE": 11,
+                "ENABLED": 1,
+                "STATE": 4,
+                "ERROR_MSG": "",
+                "CONTROLLER_IP": "YYYY",
+                "CONTROLLER_NAME": "YYYY",
+                "VTAP_NAME": "",
+                "VTAP_CTRL_IP": "",
+                "VTAP_CTRL_MAC": "",
+                "ICON_ID": 14,
+                "K8S_ENABLED": 0,
                 "CONFIG": {
-                    "region_uuid": "",
-                    "secret_id": "1",
-                    "secret_key": "1",
-                    "exclude_regions": ""
+                    "controller_ip": "YYYY",
+                    "pod_net_ipv4_cidr_max_mask": 8,
+                    "pod_net_ipv6_cidr_max_mask": 16,
+                    "port_name_regex": "^(cni|flannel|cali|vxlan.calico||en[ospx])",
+                    "region_uuid": "YYYY",
+                    "vtap_id": ""
                 },
-                "ERROR_MSG": null,
-                "ENABLED": 0,
-                "DELETED": 0,
-                "STATE": 1,
-                "AZ_COUNT": 0,
-                "REGION_COUNT": 0
+                "AZ_COUNT": 1,
+                "REGION_COUNT": 1,
+                "POD_CLUSTERS": null,
+                "CREATED_AT": "2022-09-22 15:42:09",
+                "SYNCED_AT": "",
+                "LCUUID": "bd91953d-0dba-524e-ab99-ac74ef225e28"
             }
         }
 
@@ -159,11 +214,10 @@
 
 * Response:
 
-        {
-            'OPT_STATUS': 'SUCCESS',
-            'WAIT_CALLBACK': False,
-            'TASK': None,
-            'DESCRIPTION': '',
-            'TYPE': 'dict',
-            'DATA': {}
+    {
+        "OPT_STATUS": "SUCCESS",
+        "DESCRIPTION": "",
+        "DATA": {
+            "LCUUID": "bd91953d-0dba-524e-ab99-ac74ef225e28"
         }
+    }
