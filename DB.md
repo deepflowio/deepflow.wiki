@@ -8,7 +8,7 @@
 - 构建文件规范：
   - CREATE/ALTER/DROP等表操作，每一条命令生成一个issu文件，可参考项目中template：`deepflowys/server/controller/db/mysql/migration/rawsql/issu_templete.sql`
   - INSERT/UPDATE/DELETE等数据操作，可合并生成一个issu文件，可参考项目中template：`metaflow/server/controller/db/mysql/migration/rawsql/issu_templete_iud.sql`
-  - 每生成一个文件，升级一个版本，添加issu文件后需修改全局版本号到最高：`deepflowys/server/controller/db/mysql/migration/version.go`，**`DB_VERSION_EXPECT`**
+  - 每生成一个文件，升级一个版本，添加issu文件后需修改全局版本号到最高：`deepflowys/server/controller/db/mysql/migration/version.go`，**`DB_VERSION_EXPECTED`**
 
 
 ## 问题排查
